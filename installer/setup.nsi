@@ -113,6 +113,7 @@ Section "Waypoint Browser" SecApp
   File "${PAYLOAD}\waypoint-runtime.exe"
   File "${PAYLOAD}\waypoint-image.exe"
   File "${PAYLOAD}\THIRD-PARTY.txt"
+  File "${PAYLOAD}\Waypoint-LICENSE.txt"
   File "${PAYLOAD}\Welcome.txt"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   IfErrors 0 filesok
@@ -166,6 +167,7 @@ Section "un.Waypoint Browser" UnApp
     Abort
   removed:
   Delete "$INSTDIR\THIRD-PARTY.txt"
+  Delete "$INSTDIR\Waypoint-LICENSE.txt"
   Delete "$INSTDIR\Welcome.txt"
   Delete "$DESKTOP\Waypoint Browser.lnk"
   Delete "$SMPROGRAMS\Waypoint Browser.lnk"
