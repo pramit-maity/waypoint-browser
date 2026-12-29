@@ -36,6 +36,7 @@ try {
     foreach ($file in @("THIRD-PARTY.txt","Welcome.txt")) {
         Copy-Item -LiteralPath (Join-Path "$root\installer" $file) -Destination $dist.FullName -Force
     }
+    Copy-Item -LiteralPath (Join-Path $root "LICENSE") -Destination (Join-Path $dist.FullName "Waypoint-LICENSE.txt") -Force
     if (!$AppOnly) {
         if (!$MakeNSIS) {
             $cmd = Get-Command makensis.exe -ErrorAction SilentlyContinue

@@ -1,10 +1,12 @@
 ![Waypoint Browser 0.5.0 · Windows 11 x64 · 12 components · Built with Rust](media/route.svg)
 
-[Build guide](BUILD.md#source-build)  ·  [Components](#components)  ·  [Test results](validation/RESULTS.md)  ·  [Known limits](#known-limits)  ·  [Controls](installer/Welcome.txt)
+[Build guide](BUILD.md#source-build)  ·  [Why Rust](#why-rust)  ·  [Components](#components)  ·  [Test results](validation/RESULTS.md)  ·  [Known limits](#known-limits)  ·  [Contribute](CONTRIBUTING.md)  ·  [License](LICENSE)
 
 # Waypoint Browser
 
-Waypoint is an experimental desktop browser built to answer a practical question. What happens between typing an address and seeing the first frame? You can trace that path through twelve Rust components, change one stage and inspect the result in the same window.
+**Waypoint is an experimental desktop browser built around twelve Rust components.** Follow a page from its first network request to its first frame, then change one stage and see the result in the same window.
+
+We chose Rust for the rewrite because a browser has to manage data that changes hands constantly. A tab can close during a download, a script can change a page during layout, and a decoded image can outlive the worker that produced it. Rust lets us make those lifetimes explicit in the code.
 
 ![Waypoint running its illustrated start page, with the address bar, tab strip and quick links visible](validation/desktop.png)
 
@@ -12,12 +14,27 @@ Waypoint is an experimental desktop browser built to answer a practical question
 
 > **Development preview.** Use public test pages. Keep passwords, payments and personal data out of this build. The sandbox is incomplete and the Windows package is unsigned.
 
+## Why Rust
+
+The hardest part of a browser is often deciding **who can change what, and when**. In safe Rust, the compiler checks that borrowed data stays alive and that an exclusive borrow cannot overlap other uses. Waypoint uses those rules to keep the page, the UI and background work separate.
+
+| When you… | What Waypoint does | Why it matters |
+| --- | --- | --- |
+| Open a second page before the first loads | [Navigation tickets](components/browser-shell/src/nav.rs) track the active request. Dropping a tab cancels pending work. | A late response cannot replace a newer page through this path. |
+| Look at an image | The [decoder](components/browser-image/src/worker.rs) sends a bounded result to the host, which owns the returned pixels. | The image can stay on screen after the worker exits. |
+| Scroll a page | The [compositor](components/browser-compositor/src/tile.rs) keeps its previous frame and borrows the next drawing plan. | It can reuse unchanged tiles and report how much it redrew. |
+| Work on the storage engine | [Transaction methods](components/browser-storage/src/scheduler.rs) take ownership of a transaction when it ends. | The compiler rejects a second commit of that same transaction. |
+
+**For contributors**, Cargo lets you reproduce one behavior with a fixture and a small test. For example, [the loader’s address tests](components/browser-loader-hybrid/tests/addresses.rs) run without launching a desktop window. Each component README explains a design decision and suggests one small contribution.
+
+**Trade-offs.** Rust catches many memory and concurrency mistakes during compilation. It cannot decide whether a page should be trusted. Sandboxing, protocol checks and compatibility testing still require separate work. Cargo builds two dependency graphs, uses native tools on Windows and includes C and assembly through AWS-LC. We have no cross-browser benchmark showing a general speed or memory advantage.
+
 ## Try the browser
 
 Use a short checkout path on Windows 11 x64. Open Developer PowerShell with Rust 1.100.1, Visual Studio C++ tools, the Windows SDK, CMake and NASM available. Cargo needs registry access on the first build.
 
 ```powershell
-git clone --depth 1 --branch v0.5.0 https://github.com/pramit-maity/waypoint-browser.git
+git clone --depth 1 --branch main https://github.com/pramit-maity/waypoint-browser.git
 cd waypoint-browser
 .\Build.ps1 -AppOnly
 .\dist\waypoint.exe
@@ -25,7 +42,7 @@ cd waypoint-browser
 
 The build runs tests and puts the desktop app and both workers in `dist`. Keep them together. To build the per-user installer and uninstaller, install NSIS 3 and run `.\Build.ps1` without the switch. See [Windows and Linux instructions](BUILD.md) for details.
 
-Try **Ctrl+L** to visit a public page, **Ctrl+D** to bookmark it and **Ctrl+H** to see your history. Right-click a link to prepare a download, then press **Ctrl+J** to inspect the queue.
+[Keyboard shortcuts](installer/Welcome.txt) · Try **Ctrl+L** to visit a public page, **Ctrl+D** to bookmark it and **Ctrl+H** to see your history. Right-click a link to prepare a download, then press **Ctrl+J** to inspect the queue.
 
 ## How a page reaches the screen
 
@@ -54,12 +71,6 @@ All twelve source folders live here so one checkout can build the browser. The c
 
 The [shell](components/browser-shell/Cargo.toml) and [runtime](components/browser-runtime/Cargo.toml) have separate Cargo dependency graphs. This allows the layout stack and the JavaScript stack to use different ICU versions. The [build script](Build.ps1) assembles the executables.
 
-## Why Rust
-
-A browser hands network buffers, font data and decoded images from one stage to another. Rust’s ownership rules make these handoffs explicit, and its type system catches many invalid lifetime and thread-sharing mistakes at compile time. Cargo also lets us test a parser, a painter or a storage engine on its own.
-
-That comes with trade-offs. The two dependency graphs take time to build and the Windows toolchain includes native build tools. The browser uses existing projects including Boa, Blitz, Stylo, Taffy, Parley and Vello. Its TLS path includes AWS-LC’s native C and assembly code. Rust alone cannot enforce a browser’s security boundaries.
-
 ## What the original preview passed
 
 | Recorded check | First run | Second run |
@@ -77,6 +88,16 @@ The [original verification record](validation/RESULTS.md) covers the supplied bu
 - Documents use CPU painting and SDR. Animated images show a first frame. Standalone GPU, HDR and 3D examples are available in the component repositories.
 - Downloads are manual, capped at 256 MiB and lack integrated malware scanning. The installer leaves the current default browser unchanged.
 
-## Project credits
+## Contributing
 
-**AI-assisted development.** Pramit Maity selected the twelve components for Waypoint. AI assisted with implementation, integration, testing and documentation. See the [source archive inventory](validation/INPUTS.sha256) and [third-party notices](installer/THIRD-PARTY.txt) for provenance and dependency credits.
+Start with the [contribution guide](CONTRIBUTING.md). Bug reports, reduced test pages, documentation improvements and pull requests are welcome. Choose the component that owns a behavior, or use this repository for changes spanning multiple components.
+
+## License and credits
+
+**[Waypoint Community License 1.0](LICENSE)** · You can build, modify, contribute and share original Waypoint code for free with credit. Identify your changes and keep the license. Selling copies or including them in a paid product requires separate written permission. You may only claim authorship of your own work. This is a source-available license. Separate licenses continue to govern third-party material.
+
+**Storage exception.** The [Storage component](components/browser-storage/LICENSE) retains its existing MIT license, which permits sale subject to its notice requirements.
+
+[License](LICENSE) · [Third-party notices](installer/THIRD-PARTY.txt) · [Original archive inventory](validation/INPUTS.sha256)
+
+Pramit Maity maintains Waypoint. Waypoint builds on Boa, Blitz, Stylo, Taffy, Parley, Vello and other projects credited in the component directories. Bundled code, fonts, fixtures and other separately licensed material retain their own terms.
