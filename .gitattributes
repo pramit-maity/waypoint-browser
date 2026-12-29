@@ -1,0 +1,5 @@
+* -text
+*.rs linguist-language=Rust
+**/vendor/** linguist-vendored
+**/notices/** linguist-vendored
+**/licenses/** linguist-vendored

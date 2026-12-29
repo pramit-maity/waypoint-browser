@@ -1,0 +1,74 @@
+[
+  {
+    "component": 1,
+    "path": "components/browser-loader-hybrid",
+    "repository": "https://github.com/pramit-maity/waypoint-loader",
+    "version": "0.5.0"
+  },
+  {
+    "component": 2,
+    "path": "components/browser-dom-v2",
+    "repository": "https://github.com/pramit-maity/waypoint-dom",
+    "version": "0.5.0"
+  },
+  {
+    "component": 3,
+    "path": "components/browser-css-v3",
+    "repository": "https://github.com/pramit-maity/waypoint-css",
+    "version": "0.5.0"
+  },
+  {
+    "component": 4,
+    "path": "components/browser-text",
+    "repository": "https://github.com/pramit-maity/waypoint-text",
+    "version": "0.5.0"
+  },
+  {
+    "component": 5,
+    "path": "components/browser-image",
+    "repository": "https://github.com/pramit-maity/waypoint-image",
+    "version": "0.5.0"
+  },
+  {
+    "component": 6,
+    "path": "components/browser-layout",
+    "repository": "https://github.com/pramit-maity/waypoint-layout",
+    "version": "0.5.0"
+  },
+  {
+    "component": 7,
+    "path": "components/browser-paint",
+    "repository": "https://github.com/pramit-maity/waypoint-paint",
+    "version": "0.5.0"
+  },
+  {
+    "component": 8,
+    "path": "components/browser-compositor",
+    "repository": "https://github.com/pramit-maity/waypoint-compositor",
+    "version": "0.5.0"
+  },
+  {
+    "component": 9,
+    "path": "components/browser-shell",
+    "repository": "https://github.com/pramit-maity/waypoint-shell",
+    "version": "0.5.0"
+  },
+  {
+    "component": 10,
+    "path": "components/browser-js",
+    "repository": "https://github.com/pramit-maity/waypoint-js",
+    "version": "0.5.0"
+  },
+  {
+    "component": 11,
+    "path": "components/browser-runtime",
+    "repository": "https://github.com/pramit-maity/waypoint-runtime",
+    "version": "0.5.0"
+  },
+  {
+    "component": 12,
+    "path": "components/browser-storage",
+    "repository": "https://github.com/pramit-maity/waypoint-storage",
+    "version": "0.5.0"
+  }
+]

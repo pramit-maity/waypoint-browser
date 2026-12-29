@@ -1,0 +1,4 @@
+PASS navigation, history, tabs, HTML, graphics, scrolling, link activation, tab shaping, renderer events and private storage
+PASS renderer sandbox linux-seccomp
+Waypoint  |  100 ms  |  0 tasks run  |  0 pending
+PASS DOM, click, observer, promises, timers, frame, fetch and JSON

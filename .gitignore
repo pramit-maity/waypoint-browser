@@ -1,0 +1,8 @@
+/target/
+**/target/
+/.vs/
+.DS_Store
+Thumbs.db
+/dist/
+/build/
+/Waypoint-Setup-x64.exe

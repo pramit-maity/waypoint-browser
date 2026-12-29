@@ -1,0 +1,11 @@
+   Compiling browser-loader v0.5.0 (components/browser-loader-hybrid)
+   Compiling browser-shell v0.5.0 (components/browser-shell)
+    Finished `release` profile [optimized] target(s) in 15.53s
+   Compiling browser-shell v0.5.0 (components/browser-shell)
+    Finished `release` profile [optimized] target(s) in 8.93s
+  Executable unittests src/lib.rs (target/x86_64-pc-windows-gnu/release/build/browser-shell/7bf75079fd9548ec/out/browser_shell-7bf75079fd9548ec.exe)
+  Executable unittests src/main.rs (target/x86_64-pc-windows-gnu/release/build/browser-shell/7752fd0c65a832b6/out/waypoint-7752fd0c65a832b6.exe)
+  Executable unittests src/image_worker.rs (target/x86_64-pc-windows-gnu/release/build/browser-shell/204c29f8289833da/out/waypoint_image-204c29f8289833da.exe)
+  Executable tests/desktop.rs (target/x86_64-pc-windows-gnu/release/build/browser-shell/b760133042972aad/out/desktop-b760133042972aad.exe)
+  Executable tests/regression.rs (target/x86_64-pc-windows-gnu/release/build/browser-shell/92f0b6ab9b517c91/out/regression-92f0b6ab9b517c91.exe)
+  Executable tests/resources.rs (target/x86_64-pc-windows-gnu/release/build/browser-shell/eee0c60a64fa5eb3/out/resources-eee0c60a64fa5eb3.exe)

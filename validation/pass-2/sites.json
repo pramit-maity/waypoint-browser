@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://example.org/",
+    "status": 200,
+    "title": "Example Domain",
+    "nodes": 35,
+    "inline_rules": 4,
+    "requests_finished": 0,
+    "resource_failures": 0,
+    "pending": 0,
+    "script_active": true,
+    "script_errors": 0,
+    "script_note": null,
+    "snapshot_sha256": "8afef40c5def7bab62eaa517b01f1dd6b6c7c6b99040eb2c1ed10ae51ed60de4"
+  },
+  {
+    "url": "waypoint://start/",
+    "status": 200,
+    "title": "Start",
+    "nodes": 71,
+    "inline_rules": 36,
+    "requests_finished": 1,
+    "resource_failures": 0,
+    "pending": 0,
+    "script_active": false,
+    "script_errors": null,
+    "script_note": null
+  },
+  {
+    "url": "https://www.iana.org/",
+    "status": 200,
+    "title": "Internet Assigned Numbers Authority",
+    "nodes": 171,
+    "inline_rules": 0,
+    "requests_finished": 8,
+    "resource_failures": 0,
+    "pending": 0,
+    "script_active": false,
+    "script_errors": null,
+    "script_note": "Scripts skipped by document policy",
+    "snapshot_sha256": "72bf594d8870ae570773cb8f24bcf7b9c9f453d4a8d03f8ddb8f92dc614417de"
+  },
+  {
+    "url": "https://rust-lang.org/",
+    "status": 200,
+    "title": "Rust Programming Language",
+    "nodes": 639,
+    "inline_rules": 0,
+    "requests_finished": 13,
+    "resource_failures": 0,
+    "pending": 0,
+    "script_active": true,
+    "script_errors": 0,
+    "script_note": null,
+    "snapshot_sha256": "7c8ece2fecbab441e448444085f684fcddfbe1c38ab8cd3aa0bfbe36ee9c96a4"
+  }
+]

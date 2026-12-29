@@ -1,0 +1,13 @@
+Verified installer CRC 0x6e6dc324
+[35814, 154542, 14336, 28672, 97689088, 51784704, 17855488, 6700053, 1206, 372580, 23544]
+Identical in both extractions THIRD-PARTY.txt
+Identical in both extractions Welcome.txt
+Identical in both extractions waypoint-image.exe
+Identical in both extractions waypoint-runtime.exe
+Identical in both extractions waypoint.exe
+10 8 23544 5d00008001000d18be2879e0
+Verified embedded uninstall stream [24346, 154542, 14336, 28672]
+Setup markers confirmed WaypointBrowser.URL, UninstallString, StartMenuInternet, waypoint-runtime.exe, Uninstall.exe, InstallLocation, waypoint-image.exe, RegisteredApplications
+Removal markers confirmed WaypointBrowser.URL, StartMenuInternet, desktop.redb, device.key, Waypoint Browser.lnk, Uninstall.exe, waypoint.exe, waypoint-runtime.exe, waypoint-image.exe
+Icon patch data 68000000783e070000000100070010100000010020006804
+Reconstructed uninstaller CRC verified 0xb215cfa7

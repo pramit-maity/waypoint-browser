@@ -1,0 +1,25 @@
+MakeNSIS v3.11-1 - Copyright 1999-2025 Contributors
+See the file COPYING for license details.
+Credits can be found in the Users Manual.
+
+Command line defined: "PAYLOAD=/tmp/waystage"
+Command line defined: "OUTPUT=Waypoint-Setup-x64.exe"
+Processing script file: "installer/setup.nsi" (UTF8)
+
+Processed 1 file, writing output (x86-unicode):
+
+Output: "Waypoint-Setup-x64.exe"
+Install: 5 pages (320 bytes), 2 sections (1 required) (8240 bytes), 729 instructions (20412 bytes), 289 strings (10176 bytes), 1 language table (326 bytes).
+Uninstall: 5 pages (384 bytes), 2 sections (1 required) (8240 bytes), 416 instructions (11648 bytes), 207 strings (7476 bytes), 1 language table (322 bytes).
+Datablock optimizer saved 154546 bytes (~0.0%).
+
+Using lzma (compress whole) compression.
+
+EXE header size:              477184 / 102400 bytes
+Install code:                          (35842 bytes)
+Install data:                          (174228121 bytes)
+Uninstall code+data:                   (594524 bytes)
+Compressed data:            40976519 / 174858487 bytes
+CRC (0x6E6DC324):                  4 / 4 bytes
+
+Total size:                 41453707 / 174960891 bytes (23.6%)

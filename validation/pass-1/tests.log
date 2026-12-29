@@ -1,0 +1,115 @@
+   Compiling browser-loader v0.5.0 (components/browser-loader-hybrid)
+   Compiling browser-shell v0.5.0 (components/browser-shell)
+    Finished `test` profile [unoptimized] target(s) in 6.93s
+     Running unittests src/lib.rs (target/debug/build/browser-shell/f311839744e6cb9d/out/browser_shell-f311839744e6cb9d)
+
+running 1 test
+test net::tests::rejected_reservation_preserves_capacity_for_smaller_assets ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/browser-shell/98b9ff490fbf3929/out/waypoint-98b9ff490fbf3929)
+
+running 2 tests
+test profile::tests::private_has_no_history ... ok
+test profile::tests::reopen_and_clear ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.38s
+
+     Running unittests src/image_worker.rs (target/debug/build/browser-shell/930c1844315d41c8/out/waypoint_image-930c1844315d41c8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/desktop.rs (target/debug/build/browser-shell/dba7ee9d33353244/out/desktop-dba7ee9d33353244)
+
+running 10 tests
+test disabled_script_preference ... ok
+test download_atomic_and_no_clobber ... ok
+test js_keeps_state_and_dom_changes ... PASS navigation, history, tabs, HTML, graphics, scrolling, link activation, tab shaping, renderer events and private storage
+ok
+test page_policy_disables_script ... ok
+test page_to_script_to_html ... ok
+test reject_entity_subset ... ok
+test same_origin_script_and_language ... ok
+test sdr_blend ... ok
+test static_svg_header ... ok
+test two_roots_and_styles ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.12s
+
+     Running tests/regression.rs (target/debug/build/browser-shell/f0c00634e1570028/out/regression-f0c00634e1570028)
+
+running 44 tests
+test actual_paint ... ok
+test anchor_on_descendant_and_base ... ok
+test background_open_close ... ok
+test binary_not_executed ... ok
+test blocked_links ... ok
+test bound_history ... ok
+test branching ... ok
+test browser_reference_urls ... ok
+test built_in_test ... ok
+test cancelled_before_fetch ... ok
+test control_and_invalid_urls ... ok
+test default_https ... ok
+test different_tabs_do_not_share_tickets ... ok
+test domain_unicode ... ok
+test embedded_svg ... ok
+test empty_history ... ok
+test extra_authority_slashes ... ok
+test forward_back ... ok
+test fragment_jump ... ok
+test fragment_uses_same_document ... ok
+test history_scroll_independent ... ok
+test http_error_page ... ok
+test internal_address_scope ... ok
+test local_ports ... ok
+test no_content ... ok
+test older_response_cannot_win ... ok
+test redirect_commit ... ok
+test redirect_loop ... ok
+test redirect_preserves_hash ... ok
+test redirect_scheme ... ok
+test reject_bad_surface ... ok
+test relative_links ... ok
+test reload_preserves_offset ... ok
+test resize_and_clamp ... ok
+test restore_closed_tabs_with_history ... ok
+test scroll_and_click ... ok
+test search_encoding ... ok
+test single_commit ... ok
+test stop_does_not_discard_forward ... ok
+test stylesheet_and_relative_link ... ok
+test subresources ... ok
+test tab_limit ... ok
+test text_escaped ... ok
+test zoom_and_click ... ok
+
+test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.80s
+
+     Running tests/resources.rs (target/debug/build/browser-shell/82e45205cd40fd3a/out/resources-82e45205cd40fd3a)
+
+running 12 tests
+test abort_is_never_reported_as_success ... ok
+test blocked_resource_is_counted_without_request ... ok
+test css_negotiation_and_retry_deliver_once ... ok
+test general_cap_still_applies ... ok
+test inflated_font_cap_is_still_bounded ... ok
+test inline_url_payload_is_omitted ... ok
+test large_sfnt_delivered_intact ... ok
+test mislabeled_large_blob_rejected ... ok
+test permanent_or_deferred_error_stays_visible ... ok
+test recorded_browser_history_still_matches ... ok
+test retries_stop_after_three_attempts ... ok
+test two_temporary_image_failures_recover_and_paint ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.07s
+
+   Doc-tests browser_shell
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
