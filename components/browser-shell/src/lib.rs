@@ -9,3 +9,6 @@ pub type Result<T> = std::result::Result<T, String>;
 
 pub mod bridge;
 pub mod live;
+
+/// Shared Rustium embedding API, synchronized with pramit-maity/Rustium.
+pub mod rustium;

@@ -162,19 +162,16 @@ impl Browser {
         }
         let v = self.views.get_mut(&t.tab).unwrap();
         let result = result.and_then(|source| {
-            let mut page = Page::new(
+            let scale = (tab.zoom * self.dpi).clamp(0.25, 6.);
+            let page = browser_shell::rustium::commit_navigation(
+                tab,
+                &t,
                 source,
                 self.client.clone(),
+                v.page.as_ref(),
                 self.size,
-                (tab.zoom * self.dpi).clamp(0.25, 6.),
+                scale,
             )?;
-            if let Some(old) = &v.page {
-                tab.save_scroll(old.offset())
-            }
-            tab.commit(&t, page.url.clone(), page.title.clone())?;
-            if !t.is_visit() {
-                page.position(page.url.clone(), Some(tab.current().unwrap().scroll));
-            }
             self.profile.record(&page.url, &page.title, false);
             v.draft = page.url.to_string();
             v.image = None;
@@ -1184,6 +1181,8 @@ impl Browser {
                     if ui.button("Clear session cookies and cache").clicked(){self.client.clear_session()}
                     ui.separator();
                     ui.strong("Waypoint 0.5.0  •  Experimental");
+                    ui.label("Browser engine  •  Rustium 0.5.0");
+                    ui.hyperlink_to("Rustium on GitHub", "https://github.com/pramit-maity/Rustium");
                     ui.label("Use public test pages only. Avoid passwords, payments and private information.");
                     if let Some(p)=&self.views[&self.id()].page{
                         ui.small(format!("{} DOM nodes   ·   {} inline CSS rules",p.nodes,p.rules));
@@ -1196,5 +1195,34 @@ impl Browser {
         if let Some(url) = visit {
             self.visit(self.id(), url)
         }
+    }
+}
+
+#[cfg(test)]
+mod integration {
+    use super::*;
+
+    #[test]
+    fn desktop_uses_rustium_for_navigation_and_history() -> Result<()> {
+        let mut browser = Browser::new(&Context::default(), address(HOME)?, true);
+        for path in ["/", "/guide", "/"] {
+            if path == "/guide" {
+                browser.visit(browser.id(), address("waypoint://start/guide")?);
+            } else if browser.current().can_back() {
+                browser.go(-1);
+            }
+            let (ticket, source) = browser
+                .rx
+                .recv_timeout(Duration::from_secs(15))
+                .map_err(|e| e.to_string())?;
+            browser.arrive(ticket, source);
+            if let Some(err) = &browser.view().error {
+                return Err(err.clone());
+            }
+            assert_eq!(browser.current().current().unwrap().url.path(), path);
+            assert_eq!(browser.view().page.as_ref().unwrap().url.path(), path);
+        }
+        assert!(browser.current().can_forward());
+        Ok(())
     }
 }
