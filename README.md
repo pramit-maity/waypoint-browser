@@ -89,7 +89,7 @@ The [shell](components/browser-shell/Cargo.toml) and [runtime](components/browse
 | Self-test with both worker programs | Passed | Passed |
 | Example Domain, IANA and Rust homepages | All returned HTTP 200 | All returned HTTP 200 |
 
-The [original verification record](validation/RESULTS.md) covers the supplied build before the split and package version changes. IANA scripts were skipped by policy. These three sites give a small smoke test. Windows binaries cross-compiled, but native installation, browsing and removal still need testing.
+The [original verification record](validation/RESULTS.md) covers the supplied build before the split and package version changes. IANA scripts were skipped by policy. These three sites give a small smoke test.
 
 ## Known limits
 

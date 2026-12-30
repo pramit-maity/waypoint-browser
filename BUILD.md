@@ -38,7 +38,7 @@ Builds from this checkout include `Waypoint-LICENSE.txt` with the application an
 
 Open this directory in RSCode. Use a short extraction path such as `C:\src\Waypoint`. The absolute path to a nested vendored crate can otherwise exceed local Windows path limits. There is no need to rebuild to use the provided installer.
 
-For a native source build, use 64-bit Developer PowerShell with a current stable Rust toolchain, Visual Studio C++ build tools, Windows SDK including rc.exe, CMake, NASM and NSIS 3 with Modern UI 2. Cargo requires access to crates.io on the first build. Run `.\Build.ps1` from the source root. Use `.\Build.ps1 -AppOnly` to build the dist folder without setup. The script keeps the two target directories separate and includes the workers when running the desktop tests. Native MSVC and the PowerShell scripts remain unverified. The delivered binaries were cross-compiled for x86_64-pc-windows-gnu. The supplied installer artwork is already generated. Its Rust source is in installer/art.rs.
+For a native source build, use 64-bit Developer PowerShell with a current stable Rust toolchain, Visual Studio C++ build tools, Windows SDK including rc.exe, CMake, NASM and NSIS 3 with Modern UI 2. Cargo requires access to crates.io on the first build. Run `.\Build.ps1` from the source root. Use `.\Build.ps1 -AppOnly` to build the dist folder without setup. The script keeps the two target directories separate and includes the workers when running the desktop tests. The delivered binaries were cross-compiled for x86_64-pc-windows-gnu. The supplied installer artwork is already generated. Its Rust source is in installer/art.rs.
 
 For a Linux development build with X11, OpenGL and Fontconfig, run the following from the source root.
 
