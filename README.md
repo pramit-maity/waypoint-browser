@@ -4,6 +4,8 @@
 
 # Waypoint Browser
 
+**Browser engine · [Rustium 0.5.0](https://github.com/pramit-maity/Rustium)**  ·  [Embedding guide](https://github.com/pramit-maity/Rustium/blob/main/EMBEDDING.md)  ·  [Engine source in Waypoint](components/browser-shell/src/rustium.rs)
+
 **Waypoint is an experimental desktop browser built around twelve Rust components.** Follow a page from its first network request to its first frame, then change one stage and see the result in the same window.
 
 We chose Rust for the rewrite because a browser has to manage data that changes hands constantly. A tab can close during a download, a script can change a page during layout, and a decoded image can outlive the worker that produced it. Rust lets us make those lifetimes explicit in the code.
@@ -13,6 +15,14 @@ We chose Rust for the rewrite because a browser has to manage data that changes 
 *The Waypoint 0.5.0 start page, captured on the Linux test host.* [View the downloads panel](validation/downloads.png)
 
 > **Development preview.** Use public test pages. Keep passwords, payments and personal data out of this build. The sandbox is incomplete and the Windows package is unsigned.
+
+## Waypoint and Rustium
+
+Waypoint supplies the tabs, address bar, profiles and downloads. [Rustium](https://github.com/pramit-maity/Rustium) is the reusable engine extracted from this browser. It exposes the page pipeline to developers who want to build their own interface.
+
+On `main`, the [desktop](components/browser-shell/src/desktop.rs) calls Rustium when navigation completes. It checks that the response still belongs to this tab, renders the page and restores the correct history position. The [snapshot and inspection commands](components/browser-shell/src/main.rs) use the same rendering entry point. Waypoint keeps a [local copy of the engine module](components/browser-shell/src/rustium.rs) alongside its twelve components. Changes upstream need to be synced explicitly.
+
+The published [0.5.0 installer](https://github.com/pramit-maity/waypoint-browser/releases) predates this integration. Build from `main` to see Rustium in Settings. The [Rustium reference browser](https://github.com/pramit-maity/Rustium#build-the-preview) demonstrates a second interface using the same engine.
 
 ## Why Rust
 
@@ -95,6 +105,8 @@ Start with the [contribution guide](CONTRIBUTING.md). Bug reports, reduced test 
 ## License and credits
 
 **[Waypoint Community License 1.0](LICENSE)** · You can build, modify, contribute and share original Waypoint code for free with credit. Identify your changes and keep the license. Selling copies or including them in a paid product requires separate written permission. You may only claim authorship of your own work. This is a source-available license. Separate licenses continue to govern third-party material.
+
+**Rustium exception.** The new [Rustium module](components/browser-shell/src/rustium.rs) has a [separate permission license](components/browser-shell/src/RUSTIUM-LICENSE.txt). Inspection, local evaluation, testing and contributions are free. [Request written permission from Pramit Maity](https://github.com/pramit-maity/Rustium/issues/new?title=Permission%20request) for other uses of that code, including redistribution of builds containing it. He may grant permission for free, offer paid terms or decline. Earlier Waypoint releases retain their original terms.
 
 **Storage exception.** The [Storage component](components/browser-storage/LICENSE) retains its existing MIT license, which permits sale subject to its notice requirements.
 
