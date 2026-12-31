@@ -10,7 +10,7 @@ Unicode true
 !define OUTPUT "..\Waypoint-Setup-x64.exe"
 !endif
 !define APP "Waypoint Browser"
-!define VERSION "0.5.0"
+!define VERSION "0.6.0"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\WaypointBrowser"
 !define CLIENT "Software\Clients\StartMenuInternet\WaypointBrowser"
 !define PROGID "Software\Classes\WaypointBrowser.URL"
@@ -19,11 +19,11 @@ OutFile "${OUTPUT}"
 InstallDir "$LOCALAPPDATA\Programs\Waypoint"
 RequestExecutionLevel user
 ManifestDPIAware true
-BrandingText "Waypoint   /   0.5     •     Windows x64"
+BrandingText "Waypoint GPUI   /   0.6.0     •     Windows x64"
 SetCompressor /SOLID lzma
 SetCompressorDictSize 24
 CRCCheck force
-VIProductVersion "0.5.0.0"
+VIProductVersion "0.6.0.0"
 VIAddVersionKey "FileDescription" "Waypoint Browser Setup"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "ProductName" "${APP}"
@@ -34,8 +34,8 @@ VIAddVersionKey "LegalCopyright" "Waypoint contributors. Third-party notices inc
 !define MUI_WELCOMEFINISHPAGE_BITMAP "welcome.bmp"
 !define MUI_UNWELCOMEFINISHPAGE_BITMAP "welcome.bmp"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TITLE "Welcome to Waypoint"
-!define MUI_WELCOMEPAGE_TEXT "Set up Waypoint Browser for your Windows account.$\r$\n$\r$\nThis experimental build is for public test pages. Keep passwords, payments and personal information in your regular browser.$\r$\n$\r$\nSetup will leave your default browser unchanged. Close any running Waypoint windows before continuing."
+!define MUI_WELCOMEPAGE_TITLE "Welcome to Waypoint Browser"
+!define MUI_WELCOMEPAGE_TEXT "Install the Waypoint 0.6.0 GPUI preview for your Windows account.$\r$\n$\r$\nThis experimental build is for public test pages. Keep passwords, payments and personal information in your regular browser.$\r$\n$\r$\nSetup will leave your default browser unchanged. Close any running Waypoint windows before continuing."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\waypoint.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Open Waypoint"
 !insertmacro MUI_PAGE_WELCOME
@@ -112,7 +112,13 @@ Section "Waypoint Browser" SecApp
   File "${PAYLOAD}\waypoint.exe"
   File "${PAYLOAD}\waypoint-runtime.exe"
   File "${PAYLOAD}\waypoint-image.exe"
+  File "${PAYLOAD}\waypoint-web.exe"
+  File "${PAYLOAD}\WebView2Loader.dll"
+  File "${PAYLOAD}\COMPATIBILITY-NOTICES.txt"
   File "${PAYLOAD}\THIRD-PARTY.txt"
+  File "${PAYLOAD}\GPUI-NOTICES.txt"
+  File "${PAYLOAD}\GPUI-LICENSE.txt"
+  File "${PAYLOAD}\RUSTIUM-LICENSE.txt"
   File "${PAYLOAD}\Waypoint-LICENSE.txt"
   File "${PAYLOAD}\Welcome.txt"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
@@ -123,6 +129,7 @@ Section "Waypoint Browser" SecApp
   WriteRegStr HKCU "${KEY}" "DisplayName" "${APP}"
   WriteRegStr HKCU "${KEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${KEY}" "Publisher" "Waypoint contributors"
+  WriteRegStr HKCU "${KEY}" "Comments" "GPUI desktop preview with Rustium"
   WriteRegStr HKCU "${KEY}" "DisplayIcon" "$INSTDIR\waypoint.exe,0"
   WriteRegStr HKCU "${KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
@@ -162,11 +169,17 @@ Section "un.Waypoint Browser" UnApp
   Delete "$INSTDIR\waypoint.exe"
   Delete "$INSTDIR\waypoint-runtime.exe"
   Delete "$INSTDIR\waypoint-image.exe"
+  Delete "$INSTDIR\waypoint-web.exe"
+  Delete "$INSTDIR\WebView2Loader.dll"
+  Delete "$INSTDIR\COMPATIBILITY-NOTICES.txt"
   IfErrors 0 removed
     MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Close all Waypoint windows and click Retry." /SD IDCANCEL IDRETRY retry
     Abort
   removed:
   Delete "$INSTDIR\THIRD-PARTY.txt"
+  Delete "$INSTDIR\GPUI-NOTICES.txt"
+  Delete "$INSTDIR\GPUI-LICENSE.txt"
+  Delete "$INSTDIR\RUSTIUM-LICENSE.txt"
   Delete "$INSTDIR\Waypoint-LICENSE.txt"
   Delete "$INSTDIR\Welcome.txt"
   Delete "$DESKTOP\Waypoint Browser.lnk"
@@ -178,11 +191,13 @@ Section "un.Waypoint Browser" UnApp
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
 SectionEnd
-Section /o "un.Delete bookmarks, history and settings" UnData
+Section /o "un.Delete bookmarks, history, settings and site data" UnData
   ClearErrors
   Delete "$LOCALAPPDATA\Waypoint\Profile\desktop.redb"
   IfErrors keepkey
   Delete "$LOCALAPPDATA\Waypoint\Profile\device.key"
+  Delete "$LOCALAPPDATA\Waypoint\Profile\daily-photo-v1"
+  RMDir /r "$LOCALAPPDATA\Waypoint\Profile\WebView2"
   RMDir "$LOCALAPPDATA\Waypoint\Profile"
   RMDir "$LOCALAPPDATA\Waypoint"
   Goto done
