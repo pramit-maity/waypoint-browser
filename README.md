@@ -1,8 +1,12 @@
-![Waypoint Browser 0.5.0 · Windows 11 x64 · 12 components · Built with Rust](media/route.svg)
+![Waypoint Browser 0.6.0 · Windows and Linux · 12 components · Built with Rust](media/route.svg)
 
-[Build guide](BUILD.md#source-build)  ·  [Why Rust](#why-rust)  ·  [Components](#components)  ·  [Test results](validation/RESULTS.md)  ·  [Known limits](#known-limits)  ·  [Contribute](CONTRIBUTING.md)  ·  [License](LICENSE)
+[Build guide](BUILD.md#source-build)  ·  [Why Rust](#why-rust)  ·  [Components](#components)  ·  [Test results](validation/GPUI.md)  ·  [Known limits](#known-limits)  ·  [Contribute](CONTRIBUTING.md)  ·  [License](LICENSE)
 
 # Waypoint Browser
+
+**0.6.0** · [Downloads](https://github.com/pramit-maity/waypoint-browser/releases/tag/0.6.0) · [What changed and how to install](RELEASE-0.6.0.md)
+
+This build adds online daily photographs, a single window control row, pinned favicons and a compatibility view for three script-heavy sites. The desktop shell is now 0.6.0. The other eleven components keep their own 0.5.0 versions.
 
 **Browser engine · [Rustium 0.5.0](https://github.com/pramit-maity/Rustium)**  ·  [Embedding guide](https://github.com/pramit-maity/Rustium/blob/main/EMBEDDING.md)  ·  [Engine source in Waypoint](components/browser-shell/src/rustium.rs)
 
@@ -10,9 +14,11 @@
 
 We chose Rust for the rewrite because a browser has to manage data that changes hands constantly. A tab can close during a download, a script can change a page during layout, and a decoded image can outlive the worker that produced it. Rust lets us make those lifetimes explicit in the code.
 
-![Waypoint running its illustrated start page, with the address bar, tab strip and quick links visible](validation/desktop.png)
+![Waypoint GPUI homepage with shortcuts, search and headlines](validation/gpui.png)
 
-*The Waypoint 0.5.0 start page, captured on the Linux test host.* [View the downloads panel](validation/downloads.png)
+**[GPUI preview guide](GPUI.md)** · [Settings](validation/gpui-settings.png) · [Polar night](validation/gpui-polar.png)
+
+Choose **Customize** on a new tab to change wallpapers, enable Bing daily photographs, pin shortcuts, or hide the clock and news. Open the gear for search, color and privacy preferences. The shield controls the built-in request filter.
 
 > **Development preview.** Use public test pages. Keep passwords, payments and personal data out of this build. The sandbox is incomplete and the Windows package is unsigned.
 
@@ -20,9 +26,9 @@ We chose Rust for the rewrite because a browser has to manage data that changes 
 
 Waypoint supplies the tabs, address bar, profiles and downloads. [Rustium](https://github.com/pramit-maity/Rustium) is the reusable engine extracted from this browser. It exposes the page pipeline to developers who want to build their own interface.
 
-On `main`, the [desktop](components/browser-shell/src/desktop.rs) calls Rustium when navigation completes. It checks that the response still belongs to this tab, renders the page and restores the correct history position. The [snapshot and inspection commands](components/browser-shell/src/main.rs) use the same rendering entry point. Waypoint keeps a [local copy of the engine module](components/browser-shell/src/rustium.rs) alongside its twelve components. Changes upstream need to be synced explicitly.
+The [desktop](components/browser-shell/src/desktop.rs) calls Rustium when navigation completes. It checks that the response still belongs to this tab, renders the page and restores the correct history position. The [snapshot and inspection commands](components/browser-shell/src/main.rs) use the same rendering entry point. Waypoint keeps a [local copy of the engine module](components/browser-shell/src/rustium.rs) alongside its twelve components. Changes upstream need to be synced explicitly.
 
-The published [0.5.0 installer](https://github.com/pramit-maity/waypoint-browser/releases) predates this integration. Build from `main` to see Rustium in Settings. The [Rustium reference browser](https://github.com/pramit-maity/Rustium#build-the-preview) demonstrates a second interface using the same engine.
+**Site compatibility** uses WebView2 on Windows or WebKitGTK on Linux to display YouTube, Instagram and Facebook. These views have separate storage and network controls. Rustium handles the remaining pages by default. The [Rust helper](components/browser-shell/site-view/src/main.rs) receives navigation commands from the desktop over private pipes.
 
 ## Why Rust
 
@@ -41,20 +47,21 @@ The hardest part of a browser is often deciding **who can change what, and when*
 
 ## Try the browser
 
-Use a short checkout path on Windows 11 x64. Open Developer PowerShell with Rust 1.100.1, Visual Studio C++ tools, the Windows SDK, CMake and NASM available. Cargo needs registry access on the first build.
+On Windows you can also double-click **Build-GPUI.cmd** in the extracted source to build and launch the app with the prerequisites below.
+
+Use a short checkout path on Windows 11 x64. Open Developer PowerShell with Rust 1.100.1, Visual Studio C++ tools, the Windows SDK with rc.exe, CMake and NASM available. Cargo needs registry access on the first build.
 
 ```powershell
-git clone --depth 1 --branch main https://github.com/pramit-maity/waypoint-browser.git
-cd waypoint-browser
+# From the extracted GPUI source folder
 .\Build.ps1 -AppOnly
 .\dist\waypoint.exe
 ```
 
-The build runs tests and puts the desktop app and both workers in `dist`. Keep them together. To build the per-user installer and uninstaller, install NSIS 3 and run `.\Build.ps1` without the switch. See [Windows and Linux instructions](BUILD.md) for details.
+The build runs tests and puts the desktop app, three helpers and the Windows loader in `dist`. Keep them together. To build the per-user installer and uninstaller, install NSIS 3 and run `.\Build.ps1` without the switch. See [Windows and Linux instructions](BUILD.md) for details.
 
 [Keyboard shortcuts](installer/Welcome.txt) · Try **Ctrl+L** to visit a public page, **Ctrl+D** to bookmark it and **Ctrl+H** to see your history. Right-click a link to prepare a download, then press **Ctrl+J** to inspect the queue.
 
-## How a page reaches the screen
+## How Rustium renders a page
 
 1. **Load.** The shell hands an address to the loader. The HTML parser returns a document tree. Inline styles help determine the initial background.
 2. **Measure and paint.** Layout resolves styles and places text and boxes. The image worker returns first frames. Paint rasterizes the page and the compositor blends it over the canvas.
@@ -62,7 +69,7 @@ The build runs tests and puts the desktop app and both workers in `dist`. Keep t
 
 ## Components
 
-All twelve source folders live here so one checkout can build the browser. The component names link to separate repositories cut from the same `v0.5.0` tree. The source links stay in this checkout. Later changes need an explicit sync.
+All twelve source folders live here so one checkout can build the browser. The component names link to separate repositories. The shell is 0.6.0 and the remaining components are 0.5.0. The source links stay in this checkout. Later changes need an explicit sync.
 
 | No. | Repository | Role in Waypoint | Local copy |
 | --- | --- | --- | --- |
@@ -81,6 +88,12 @@ All twelve source folders live here so one checkout can build the browser. The c
 
 The [shell](components/browser-shell/Cargo.toml) and [runtime](components/browser-runtime/Cargo.toml) have separate Cargo dependency graphs. This allows the layout stack and the JavaScript stack to use different ICU versions. The [build script](Build.ps1) assembles the executables.
 
+## Desktop checks
+
+The [0.6.0 test record](validation/GPUI.md) covers the Rust tests, online artwork, package checks and live public pages. The screenshot below shows the embedded Linux view, with YouTube pinned to the left of the tab strip.
+
+![YouTube rendered in Waypoint with its red pinned icon](validation/waypoint-youtube.png)
+
 ## What the original preview passed
 
 | Recorded check | First run | Second run |
@@ -92,6 +105,8 @@ The [shell](components/browser-shell/Cargo.toml) and [runtime](components/browse
 The [original verification record](validation/RESULTS.md) covers the supplied build before the split and package version changes. IANA scripts were skipped by policy. These three sites give a small smoke test.
 
 ## Known limits
+
+- The Compatibility badge identifies platform-rendered pages. The Waypoint request filter and the clear-cookies control apply to Rustium alone. See [the release notes](RELEASE-0.6.0.md) for runtime requirements and the scope of testing.
 
 - The renderer has partial isolation. Layout and the UI share a process. Networking starts enabled and a page can send requests.
 - Timers and event delivery are limited. Complex forms, media, extensions and many web APIs remain incomplete. Profile storage exposes only part of the standalone storage functionality.

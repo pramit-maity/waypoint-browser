@@ -51,7 +51,7 @@
     "component": 9,
     "path": "components/browser-shell",
     "repository": "https://github.com/pramit-maity/waypoint-shell",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   {
     "component": 10,
