@@ -34,6 +34,9 @@ impl Engine {
             workers: Workers::new(3),
         }
     }
+    pub fn download(&self, url: &Url, path: &std::path::Path) -> Result<usize> {
+        self.client.download(url, path)
+    }
     pub fn clear_session(&self) {
         self.client.clear_session()
     }
@@ -125,6 +128,11 @@ pub enum Event {
 }
 
 impl WebView {
+    /// Policies belong to the host and apply to subsequent navigations.
+    pub fn set_policy(&mut self, scripts: bool, block_ads: bool) {
+        self.engine.client.javascript = scripts;
+        self.engine.client.block_ads = block_ads;
+    }
     pub fn page(&self) -> Option<&Page> {
         self.page.as_ref()
     }
@@ -133,6 +141,10 @@ impl WebView {
     }
     pub fn title(&self) -> Option<&str> {
         self.page.as_ref().map(|p| p.title.as_str())
+    }
+    /// The provisional address is distinct from the last committed document.
+    pub fn pending_url(&self) -> Option<&Url> {
+        self.flight.as_ref().map(|flight| &flight.ticket.url)
     }
     pub fn loading(&self) -> bool {
         self.flight.is_some()
