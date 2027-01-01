@@ -15,7 +15,9 @@ Waypoint is an experimental desktop browser for **Windows and Linux**. Its GPUI 
 
 > **Building 0.6.0?** Use the [0.6.0 tag](https://github.com/pramit-maity/waypoint-browser/tree/0.6.0) or the source ZIP above. The code on `main` is still at 0.5.0.
 
-![Waypoint 0.6.0 with a Bing photograph, pinned tab and homepage shortcuts](https://raw.githubusercontent.com/pramit-maity/waypoint-browser/0.6.0/validation/gpui.png)
+![Alpine glow new tab with YouTube, Facebook and Instagram pinned, homepage shortcuts and technology headlines](media/waypoint-0.6.0-home.png)
+
+*Waypoint 0.6.0 on Linux with the Alpine glow background. The three pinned tabs show their site icons on the left.*
 
 ## What changed in 0.6.0
 
@@ -24,7 +26,11 @@ Waypoint is an experimental desktop browser for **Windows and Linux**. Its GPUI 
 - **Pinned tabs.** Right-click a tab or press **Ctrl+Shift+P** to pin it. The site icon appears on the tab, with a letter as the fallback.
 - **Site compatibility.** YouTube, Facebook and Instagram open in the current tab through WebView2 on Windows or WebKitGTK 4.1 on Linux. Keep JavaScript and **Settings → Site compatibility** enabled.
 
-[Settings](https://github.com/pramit-maity/waypoint-browser/blob/0.6.0/validation/gpui-settings.png) · [Polar night](https://github.com/pramit-maity/waypoint-browser/blob/0.6.0/validation/gpui-polar.png) · [GPUI guide](https://github.com/pramit-maity/waypoint-browser/blob/0.6.0/GPUI.md) · [Embedding Rustium](https://github.com/pramit-maity/Rustium/blob/main/EMBEDDING.md)
+| Settings · Polar night | Customize homepage · Bing daily photo |
+| --- | --- |
+| ![Waypoint settings over Polar night with glass, ad filtering and site compatibility controls](media/waypoint-0.6.0-settings.png) | ![Customize homepage panel with Bing daily photograph enabled and pinned shortcuts](media/waypoint-0.6.0-customize.png) |
+
+[GPUI guide](https://github.com/pramit-maity/waypoint-browser/blob/0.6.0/GPUI.md) · [Embedding Rustium](https://github.com/pramit-maity/Rustium/blob/main/EMBEDDING.md)
 
 > **Development preview.** Use public test pages. Keep passwords, payments and personal data out of this build. The sandbox is incomplete and the Windows package is unsigned.
 
@@ -92,7 +98,9 @@ The [shell](https://github.com/pramit-maity/waypoint-browser/blob/0.6.0/componen
 
 The [0.6.0 verification record](https://github.com/pramit-maity/waypoint-browser/blob/0.6.0/validation/GPUI.md) lists two successful runs of 85 offline tests. The Linux desktop displayed YouTube search and the Facebook and Instagram sign-in pages. Both Linux packages passed their self-tests. Windows checks covered the build, installer contents and embedded uninstaller. Account sign-in, video playback and DRM remain unverified.
 
-![YouTube rendered in Waypoint with its red pinned icon](https://raw.githubusercontent.com/pramit-maity/waypoint-browser/0.6.0/validation/waypoint-youtube.png)
+![Waypoint Field Guide with keyboard shortcuts and the three pinned site icons on the tab strip](media/waypoint-0.6.0-guide.png)
+
+*The built-in Field Guide at `waypoint://start/guide`, captured in the Linux desktop build.*
 
 [Earlier 0.5.0 checks](https://github.com/pramit-maity/waypoint-browser/blob/0.6.0/validation/RESULTS.md)
 
