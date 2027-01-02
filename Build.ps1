@@ -30,7 +30,7 @@ try {
         if ($test.ExitCode -ne 0) { throw "Desktop integration test failed" }
     }
     $dist = New-Item -ItemType Directory -Force -Path (Join-Path $root "dist")
-    foreach ($file in @("waypoint.exe","waypoint-image.exe","waypoint-runtime.exe")) {
+    foreach ($file in @("waypoint.exe","waypoint-image.exe","waypoint-media.exe","waypoint-runtime.exe")) {
         Copy-Item -LiteralPath (Join-Path $release $file) -Destination $dist.FullName -Force
     }
     foreach ($file in @("THIRD-PARTY.txt","Welcome.txt","GPUI-NOTICES.txt","COMPATIBILITY-NOTICES.txt")) {

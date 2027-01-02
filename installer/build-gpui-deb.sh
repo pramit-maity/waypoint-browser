@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pass a folder containing all three Linux binaries, then the output directory.
+# Pass a folder containing all four Linux binaries, then the output directory.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 bin="${1:?Specify the Linux binary directory.}"
@@ -10,7 +10,7 @@ trap 'rm -rf "$stage"' EXIT
 app="$stage/usr/lib/$pkg"
 meta="$stage/usr/share/doc/$pkg"
 mkdir -p "$dest" "$app" "$stage/usr/bin" "$meta" "$stage/DEBIAN" "$stage/usr/share/applications"
-for name in waypoint waypoint-runtime waypoint-image; do
+for name in waypoint waypoint-runtime waypoint-image waypoint-media; do
     install -m755 "$bin/$name" "$app/$name"
     strip --strip-unneeded "$app/$name"
 done
@@ -38,17 +38,17 @@ Exec=$pkg --private
 DESKTOP
 cat > "$stage/DEBIAN/control" <<CONTROL
 Package: $pkg
-Version: 0.7.0
+Version: 0.8.0
 Architecture: amd64
 Maintainer: Waypoint Browser <pramit-maity@users.noreply.github.com>
 Section: web
 Priority: optional
 Installed-Size: $(du -sk "$stage/usr" | cut -f1)
 Depends: libc6 (>= 2.39), libgcc-s1, libxcb1, libxkbcommon0, libxkbcommon-x11-0, libvulkan1, libfontconfig1, ca-certificates, libx11-6
-Recommends: xdg-desktop-portal, xdg-utils
+Recommends: libpulse0, xdg-desktop-portal, xdg-utils
 Description: Waypoint GPUI desktop preview with Rustium
  Experimental browser for public test pages on Linux with X11 or XWayland.
  Requires a working Vulkan driver. The profile is shared with Waypoint.
 CONTROL
 chmod 755 "$stage" "$stage/DEBIAN"
-dpkg-deb --root-owner-group -Zxz -z1 --threads-max=3 --build "$stage" "$dest/Waypoint-0.7.0-amd64.deb"
+dpkg-deb --root-owner-group -Zxz -z1 --threads-max=3 --build "$stage" "$dest/Waypoint-0.8.0-amd64.deb"

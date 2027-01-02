@@ -1,10 +1,10 @@
-# Waypoint Browser 0.7.0
+# Waypoint Browser 0.8.0
 
 [Test the preview](LOCAL-PREVIEW.md) · [Use Waypoint](GPUI.md)
 
 ## Source build
 
-Use the full project. The desktop crate depends on sibling components. Keep the directory layout and lockfiles. Cargo builds the browser, script worker and image worker. Keep these three binaries together.
+Use the full project. The desktop crate depends on sibling components. Keep the directory layout and lockfiles. Cargo builds the browser, script worker, image worker and media worker. Keep these four binaries together.
 
 ### Windows 11 x64
 
@@ -36,6 +36,6 @@ The downloadable Linux binaries use the development profile with symbols strippe
 
 ## How the components connect
 
-The browser shell owns the GPUI window, tabs and private profile. Rustium handles regular page requests, layout and painting. The shell passes work to the image and script workers. No site receives a native messaging bridge. The CLI inspection and snapshot commands continue to use Rustium.
+The browser shell owns the GPUI window, tabs and private profile. Rustium handles regular page requests, layout and painting. The shell passes work to the image, media and script workers. No site receives a native messaging bridge. The CLI inspection and snapshot commands continue to use Rustium.
 
-[Components and versions](COMPONENTS.json) · [Release notes](RELEASE-0.7.0.md) · [Contributions](CONTRIBUTING.md)
+[Components and versions](COMPONENTS.json) · [Release notes](RELEASE-0.8.0.md) · [Contributions](CONTRIBUTING.md)

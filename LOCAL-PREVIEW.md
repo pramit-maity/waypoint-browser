@@ -1,57 +1,70 @@
-# Waypoint 0.7.0 and Rustium 0.6.0
+# Waypoint 0.8.0 and Rustium 0.7.0
 
-Based on [Waypoint 0.6.0](https://github.com/pramit-maity/waypoint-browser/tree/567706081c9addf8e94f2cc36c72ec1e4ecf55b4). Browser isolation is incomplete. Keep passwords, payments and personal data in your regular browser.
+The preview is suitable for public test pages. Isolation is incomplete. Keep accounts, passwords and payments in your regular browser.
 
-## Try the preview
+## Play a clip
 
-Close all Waypoint windows first. The Windows x64 setup is unsigned and updates the existing per-user installation. It reuses your profile. Back up the profile before testing. Remove the app from **Settings → Apps → Installed apps**. Leave the profile removal option unchecked to keep your data. Linux users can install the amd64 package with the commands in [GPUI.md](GPUI.md). Both packages contain development builds. Performance can vary.
+1. Close all Waypoint windows. The unsigned Windows setup installs for your account and replaces the previous Waypoint installation. It shares the profile. Back it up before testing. On Debian or Ubuntu, see [the Linux instructions](GPUI.md#run-on-linux).
+2. Paste [MDN’s flower MP4](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4) into the address bar. Press Enter, then choose **Play**. This sample has a silent soundtrack.
+3. On a page with several supported sources, use the media bar to choose a file. Check its host before playing it. Closing the player returns to the page. Switching tabs stops playback.
 
-Open a new tab and choose **Science**. Click refresh, then switch to **India**. Click a story to visit its publisher. To test YouTube, press **Ctrl+L**, type `yt rust programming` and press Enter. You can also try `g rust programming` or `r rust` to check how the search providers respond on your network.
-
-## What changed
-
-- [News](components/browser-shell/src/news.rs) mixes independent RSS sources. World and Technology use The Hindu, The Indian Express and BBC. Science uses dedicated feeds from The Hindu, The Times of India and The Indian Express. India uses The Hindu, The Indian Express and NDTV. The mix depends on which feeds return valid, recent stories.
-- Science checks the article section and title. The filter may miss relevant stories. The reader rejects duplicates, unexpected destinations and items older than 14 days.
-- The active home page checks for updates every five minutes. Manual refresh asks for a fresh response. When publishers have no new stories, it can rotate through the existing set. A changed card alone does not indicate a new publication. A failed refresh indicates that saved stories are being shown.
-- GPUI sends navigation to Rustium on both systems. This build drops the WebKitGTK and WebView2 helper. The [runtime](components/browser-runtime/src/policy.rs) and shell check script permissions before running supported startup scripts. The runtime supports a limited set of cookie and same-origin navigation operations. JavaScript, browser APIs and content security policy support remain incomplete.
-- [Reading view](components/browser-shell/src/reader.rs) uses the public content in a response, including embedded video listings. An explanatory screen replaces an empty shell when the site requires verification or provides no usable content. The browser does not automatically forward queries to another provider.
-
-## Live checks on Linux
-
-These observations come from anonymous requests on one network. Responses can vary. An HTTP success code alone did not count as a usable page.
-
-| Page | What appeared |
+| Control | Action |
 | --- | --- |
-| Google homepage | The page rendered with 20 links. |
-| Google Search | The JavaScript check blocked results for “rust programming”. |
-| Reddit home and r/rust | Verification prevented posts from loading. |
-| YouTube search | The “rust programming” query returned 14 links in one reading view check. No playback. The homepage provided no listings. |
-| Facebook | Public login page only. No account tests. |
-| Instagram | No public posts returned. |
+| Space or K | Pause or resume |
+| Click the timeline | Seek to a position |
+| Left or right | Move 10 seconds |
+| Up or down | Adjust volume |
+| M | Toggle mute |
+| Rate button | Cycle between 0.5× and 2×. Pitch changes with speed. |
+| Loop | Repeat the clip |
+| F or F11 | Toggle fullscreen |
+| Escape | Close the player |
 
-Sample responses exercise Google result links, Reddit post markup and public metadata in automated tests. Those checks do not establish live compatibility. This build cannot run the complete interactive versions of these sites.
+[Settings](validation/settings-0.7.0.png) include global playback permission, initial mute, site mute and site playback blocks. Site rules apply to the active page origin. Settings also include page image loading, upgrading public HTTP navigations to HTTPS and clearing the in-memory HTTP cache. The menu includes duplicate tab and fullscreen.
 
-### Captures from the running Linux app
+## What the player supports
 
-[Science](validation/local-science.png) · [After refresh](validation/local-refresh.png) · [India](validation/local-india.png) · [YouTube search](validation/local-youtube.png)
+The Rust code recognizes video and audio tags, source children, selected metadata and direct file links. The host checks permitted destinations, downloads a file on user request, and sends bytes to a separate decoder process. The player presents the video in the tab and sends audio to the operating system. It does not load WebKitGTK, WebView2 or an external media player.
 
-![YouTube search in Rustium reading view](validation/local-youtube.png)
+| Area | Current behavior |
+| --- | --- |
+| Video | Progressive H.264 MP4, 8-bit 4:2:0. Input up to 1080p, display frames up to 1280 × 720. |
+| Audio | AAC-LC in MP4, MP3, PCM WAV, FLAC and Ogg Vorbis. Mono or stereo, 8 to 48 kHz. |
+| Delivery | A complete file, up to 48 MiB and ten minutes. A decoded audio track is buffered in memory. Long clips and seeking can take time. |
+| Browser APIs | Media element types, selected reflected properties and basic codec checks. Script-initiated playback is denied. The tab player has its own controls. |
+| Unsupported | Full HTML media event integration, in-page playback controlled by script, live streaming, HLS, DASH, Media Source Extensions, encrypted media, WebRTC calls and DRM. |
+| Desktop | GPUI and Rust code use Windows audio APIs or PulseAudio on Linux. Linux also needs a working Vulkan driver and X11 or XWayland. The project has platform and native dependencies. |
 
 ## Verification
 
 The measurements below describe the original development snapshot before release numbering.
 
-The Linux run passed 100 shell tests and 46 runtime tests. The shell run includes network checks for news, wallpaper and icons. The desktop and runtime self-tests also passed. Windows x64 binaries were cross-compiled. The Windows launch, install and uninstall flows remain unconfirmed because Wine failed during initialization.
+Two consecutive runs of the Linux suite each passed **110 browser tests and 48 runtime tests**. These are project tests, not a measurement of Chromium compatibility. A generated two-second [test clip](components/browser-shell/tests/media/README.md) checks frame order, time seeking, changing pixel buffers and non-silent audio in the built worker. Browser and runtime self-tests also passed.
 
-Run these checks from the extracted source root with Rust and the required system libraries available. The live tests require internet access.
+A separate 14-second H.264/AAC test produced 336 frames. Seeking to ten seconds returned 96 frames. Screenshots in the Linux desktop stayed identical during pause and changed after resume. A recording at a virtual PulseAudio output confirmed a test tone during playback, silence on pause, a returning signal on resume and silence on mute. The live MDN sample decoded 150 frames. The capture below is from the Linux app.
+
+![Rustium playing the MDN flower clip in Waypoint](validation/media-0.7.0.png)
+
+### Public website checks
+
+| Site | Observed behavior on this network |
+| --- | --- |
+| Google | The homepage rendered. A search for “rust programming” stopped at a JavaScript check. |
+| Reddit | The homepage and r/rust stopped at verification. No posts appeared. |
+| YouTube | Search yielded public links. The tested watch page had no usable direct MP4. Playback was unavailable. |
+| Facebook | The public login page rendered. No authenticated testing. |
+| Instagram | No usable public feed appeared. |
+| Wikipedia | The Rust programming language article rendered with links. |
+
+The Windows x64 application and workers were cross-compiled. The installer includes a per-user uninstaller under **Settings → Apps → Installed apps**. By default it retains profile data.
+
+### Repeat the checks
+
+See [BUILD.md](BUILD.md) for system prerequisites and the shared target directory. Build all workers first, then run the commands below with the same target directory. Network checks include the homepage feeds, wallpaper and icons.
 
 ```sh
-cargo build --locked --manifest-path components/browser-runtime/Cargo.toml --bin waypoint-runtime
-cargo build --locked --manifest-path components/browser-shell/Cargo.toml --bins
 cargo test --locked --manifest-path components/browser-shell/Cargo.toml --no-fail-fast -- --include-ignored
 cargo test --locked --manifest-path components/browser-runtime/Cargo.toml --no-fail-fast
 ```
 
-## Implementation references
-
-The investigation compared public responses with the content Rustium rendered. Useful references included [REA](https://github.com/morluto/rea/tree/ec47190da03da0f7022cb23c2f8bcf3c95c120a9), [Mozilla Readability](https://github.com/mozilla/readability), [feed-rs](https://github.com/feed-rs/feed-rs/tree/ac72f22edfb660f042766109be86d7e628a03269) and [Boa](https://github.com/boa-dev/boa). The source includes the project licenses and third-party notices.
+The [media discovery code](components/browser-shell/src/media.rs), [decoder](components/browser-shell/rustium-media/src/lib.rs), [worker protocol](components/browser-shell/src/playback.rs), [player](components/browser-shell/src/player.rs) and [audio output](components/browser-shell/src/audio.rs) are written in Rust. See [dependency notices](installer/COMPATIBILITY-NOTICES.txt) for the third-party packages. The codecs use rust_h264, mp4 and Symphonia. The investigation followed the [REA source and runtime guidance](https://github.com/morluto/rea) using the available project source, public page responses, tests and captures. No binary decompiler was used.

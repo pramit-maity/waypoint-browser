@@ -1,4 +1,4 @@
-# Waypoint Browser · Rustium 0.6.0 preview
+# Waypoint Browser · Rustium 0.7.0 preview
 
 GPUI provides the desktop interface. Rustium handles all navigation and page rendering. See [the local test record](LOCAL-PREVIEW.md) for site limitations and test instructions.
 
@@ -6,14 +6,14 @@ GPUI provides the desktop interface. Rustium handles all navigation and page ren
 
 ## Install on Windows 11 x64
 
-Close Waypoint before running **Waypoint-0.7.0-Setup-x64.exe**. Setup uses the same per-user installation and profile as the previous version. Remove it from Windows Settings → Apps → Installed apps. Leave the optional data removal box unchecked to keep your profile.
+Close Waypoint before running **Waypoint-0.8.0-Setup-x64.exe**. Setup uses the same per-user installation and profile as the previous version. Remove it from Windows Settings → Apps → Installed apps. Leave the optional data removal box unchecked to keep your profile.
 
 ## Build from source on Windows 11 x64
 
 1. Extract the entire source archive to a short local path such as `C:\src\Waypoint`. Keep the folders together. Close any installed copy of Waypoint before using the same profile.
 2. Have stable Rust for x86_64-pc-windows-msvc, Visual Studio C++ Build Tools, the Windows SDK including `rc.exe`, CMake and NASM available. The initial build downloads dependencies and needs several gigabytes of working space. The Windows host uses GPUI’s Direct3D renderer with the built-in Windows shader compiler. The local renderer adapter keeps GPUI’s original HLSL and caches bytecode per process.
 3. Double-click **Build-GPUI.cmd**. It locates the x64 developer environment, runs Build.ps1 with the AppOnly option and launches the built application after its checks pass. The script does not install tools or change the default browser.
-4. For subsequent launches open **dist\\waypoint.exe**. Keep waypoint-runtime.exe and waypoint-image.exe beside it. For a temporary session, run `.\dist\waypoint.exe --private` in PowerShell.
+4. For subsequent launches open **dist\\waypoint.exe**. Keep waypoint-runtime.exe, waypoint-image.exe and waypoint-media.exe beside it. For a temporary session, run `.\dist\waypoint.exe --private` in PowerShell.
 
 To build manually, open the extracted root in an x64 Developer PowerShell and run the commands below.
 
@@ -29,13 +29,17 @@ To generate **Waypoint-Setup-x64.exe**, install NSIS 3 with Modern UI 2 and run 
 For a Debian-based x86-64 system with glibc 2.39 or later, use a graphical X11 or XWayland session and a working Vulkan driver. The file picker needs a working desktop portal. From the directory holding the preview package, run the following.
 
 ```sh
-sudo apt install ./Waypoint-0.7.0-amd64.deb
+sudo apt install ./Waypoint-0.8.0-amd64.deb
 waypoint-gpui-preview
 ```
 
 Use `waypoint-gpui-preview --private` for an isolated session. Remove the package with `sudo apt remove waypoint-gpui-preview`. The normal profile stays on disk. This preview ships a development build and the matching runtime worker. An initial load may take a few seconds.
 
 See [the Linux build guide](BUILD.md#linux-x86-64) for the development dependencies and packaging commands.
+
+## Media playback
+
+[Try the player and review its limits](LOCAL-PREVIEW.md). This preview uses WinMM on Windows and a PulseAudio-compatible server on Linux.
 
 ## Make it yours
 

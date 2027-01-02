@@ -1,16 +1,16 @@
-![Waypoint Browser 0.7.0 · Windows and Linux · 12 components · Built with Rust](media/route.svg)
+![Waypoint Browser 0.8.0 · Windows and Linux · 12 components · Built with Rust](media/route.svg)
 
-[Build guide](BUILD.md#source-build)  ·  [Why Rust](#why-rust)  ·  [Components](#components)  ·  [Test results](validation/GPUI.md)  ·  [Known limits](#known-limits)  ·  [Contribute](CONTRIBUTING.md)  ·  [License](LICENSE)
+[Build guide](BUILD.md#source-build)  ·  [Why Rust](#why-rust)  ·  [Components](#components)  ·  [Test results](LOCAL-PREVIEW.md#verification)  ·  [Known limits](#known-limits)  ·  [Contribute](CONTRIBUTING.md)  ·  [License](LICENSE)
 
 # Waypoint Browser
 
-**[Release 0.7.0](https://github.com/pramit-maity/waypoint-browser/releases/tag/0.7.0)** · [Windows setup](https://github.com/pramit-maity/waypoint-browser/releases/download/0.7.0/Waypoint-0.7.0-Setup-x64.exe) · [Linux package](https://github.com/pramit-maity/waypoint-browser/releases/download/0.7.0/Waypoint-0.7.0-amd64.deb) · [Source](https://github.com/pramit-maity/waypoint-browser/releases/download/0.7.0/Waypoint-0.7.0-source.zip)
+**[Release 0.8.0](https://github.com/pramit-maity/waypoint-browser/releases/tag/0.8.0)** · [Windows setup](https://github.com/pramit-maity/waypoint-browser/releases/download/0.8.0/Waypoint-0.8.0-Setup-x64.exe) · [Linux package](https://github.com/pramit-maity/waypoint-browser/releases/download/0.8.0/Waypoint-0.8.0-amd64.deb) · [Source](https://github.com/pramit-maity/waypoint-browser/releases/download/0.8.0/Waypoint-0.8.0-source.zip)
 
 [What changed and what works](LOCAL-PREVIEW.md) · [Build](BUILD.md)
 
-This preview uses Rustium on every tab and adds feeds from four Indian publishers. Try **Science**, **India** or a YouTube search such as `yt rust programming`.
+Rustium now plays short MP4 and audio files in Waypoint. [Try the player](LOCAL-PREVIEW.md#play-a-clip) or inspect the [Rust media decoder](components/browser-shell/rustium-media/src/lib.rs). The new tab page includes four Indian publishers. Try **Science**, **India** or a YouTube search such as `yt rust programming`.
 
-**Engine · [Rustium 0.6.0](https://github.com/pramit-maity/Rustium/tree/0.6.0)** · [Embedding guide](Rustium/EMBEDDING.md) · [Engine code](components/browser-shell/src/rustium.rs)
+**Engine · [Rustium 0.7.0](https://github.com/pramit-maity/Rustium/tree/0.7.0)** · [Embedding guide](Rustium/EMBEDDING.md) · [Engine code](components/browser-shell/src/rustium.rs)
 
 **Waypoint is an experimental desktop browser built around twelve Rust components.** Follow a page from its first network request to its first frame, then change one stage and see the result in the same window.
 
@@ -18,7 +18,7 @@ We chose Rust for the rewrite because a browser has to manage data that changes 
 
 ![Waypoint with news from India](validation/local-india.png)
 
-**[GPUI preview guide](GPUI.md)** · [Settings](validation/gpui-settings.png) · [Polar night](validation/gpui-polar.png)
+**[GPUI preview guide](GPUI.md)** · [Settings](validation/settings-0.7.0.png) · [Polar night](validation/gpui-polar.png)
 
 Choose **Customize** on a new tab to change wallpapers, enable Bing daily photographs, pin shortcuts, or hide the clock and news. Open the gear for search, color and privacy preferences. The shield controls the built-in request filter.
 
@@ -59,7 +59,7 @@ Use a short checkout path on Windows 11 x64. Open Developer PowerShell with Rust
 .\dist\waypoint.exe
 ```
 
-The build runs tests and puts the desktop app, the script worker and the image worker in `dist`. Keep them together. To build the per-user installer and uninstaller, install NSIS 3 and run `.\Build.ps1` without the switch. See [Windows and Linux instructions](BUILD.md) for details.
+The build runs tests and puts the desktop app, the script, image and media workers in `dist`. Keep them together. To build the per-user installer and uninstaller, install NSIS 3 and run `.\Build.ps1` without the switch. See [Windows and Linux instructions](BUILD.md) for details.
 
 [Keyboard shortcuts](installer/Welcome.txt) · Try **Ctrl+L** to visit a public page, **Ctrl+D** to bookmark it and **Ctrl+H** to see your history. Right-click a link to prepare a download, then press **Ctrl+J** to inspect the queue.
 
@@ -71,7 +71,7 @@ The build runs tests and puts the desktop app, the script worker and the image w
 
 ## Components
 
-This checkout contains all twelve components. The desktop shell is 0.7.0. The loader, JavaScript engine and runtime are 0.6.0. The image decoder is 0.5.0. The other components remain at 0.5.0. See [the version list](COMPONENTS.json).
+This checkout contains all twelve components. The desktop shell is 0.8.0. The loader, JavaScript engine and runtime are 0.7.0. The image decoder is 0.6.0. The other components remain at 0.5.0. See [the version list](COMPONENTS.json).
 
 | No. | Repository | Role in Waypoint | Local copy |
 | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ The [shell](components/browser-shell/Cargo.toml) and [runtime](components/browse
 
 The [local test record](LOCAL-PREVIEW.md) distinguishes live pages from fixture tests. The [older release test record](validation/GPUI.md) describes the earlier build.
 
-![Video listings rendered by Rustium](validation/local-youtube.png)
+![Rustium playing the MDN flower video](validation/media-0.7.0.png)
 
 ## What the original preview passed
 
@@ -108,7 +108,7 @@ The [original verification record](validation/RESULTS.md) covers the supplied bu
 
 ## Known limits
 
-- Google Search and Reddit stopped at JavaScript checks in live tests. Public video listings are readable, but playback and signed-in feeds are unavailable.
+- Google Search and Reddit stopped at JavaScript checks in live tests. YouTube search listings were readable. The tested YouTube watch page offered no directly playable MP4. Signed-in feeds are unsupported.
 
 - The renderer has partial isolation. Layout and the UI share a process. Networking starts enabled and a page can send requests.
 - Timers and event delivery are limited. Complex forms, media, extensions and many web APIs remain incomplete. Profile storage exposes only part of the standalone storage functionality.

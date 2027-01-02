@@ -10,7 +10,7 @@ Unicode true
 !define OUTPUT "..\Waypoint-Setup-x64.exe"
 !endif
 !define APP "Waypoint Browser"
-!define VERSION "0.7.0"
+!define VERSION "0.8.0"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\WaypointBrowser"
 !define CLIENT "Software\Clients\StartMenuInternet\WaypointBrowser"
 !define PROGID "Software\Classes\WaypointBrowser.URL"
@@ -21,9 +21,9 @@ RequestExecutionLevel user
 ManifestDPIAware true
 BrandingText "Waypoint Rustium   /   Development preview     •     Windows x64"
 SetCompressor /SOLID lzma
-SetCompressorDictSize 24
+SetCompressorDictSize 12
 CRCCheck force
-VIProductVersion "0.7.0.0"
+VIProductVersion "0.8.0.0"
 VIAddVersionKey "FileDescription" "Waypoint Browser Setup"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "ProductName" "${APP}"
@@ -35,7 +35,7 @@ VIAddVersionKey "LegalCopyright" "Waypoint contributors. Third-party notices inc
 !define MUI_UNWELCOMEFINISHPAGE_BITMAP "welcome.bmp"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Welcome to Waypoint Browser"
-!define MUI_WELCOMEPAGE_TEXT "Install the Waypoint 0.7.0 GPUI preview for your Windows account.$\r$\n$\r$\nThis experimental build is for public test pages. Keep passwords, payments and personal information in your regular browser.$\r$\n$\r$\nSetup will leave your default browser unchanged. Close any running Waypoint windows before continuing."
+!define MUI_WELCOMEPAGE_TEXT "Install the Waypoint 0.8.0 GPUI preview for your Windows account.$\r$\n$\r$\nThis experimental build is for public test pages. Keep passwords, payments and personal information in your regular browser.$\r$\n$\r$\nSetup will leave your default browser unchanged. Close any running Waypoint windows before continuing."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\waypoint.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Open Waypoint"
 !insertmacro MUI_PAGE_WELCOME
@@ -112,6 +112,7 @@ Section "Waypoint Browser" SecApp
   File "${PAYLOAD}\waypoint.exe"
   File "${PAYLOAD}\waypoint-runtime.exe"
   File "${PAYLOAD}\waypoint-image.exe"
+  File "${PAYLOAD}\waypoint-media.exe"
   File "${PAYLOAD}\COMPATIBILITY-NOTICES.txt"
   File "${PAYLOAD}\THIRD-PARTY.txt"
   File "${PAYLOAD}\GPUI-NOTICES.txt"
@@ -167,6 +168,7 @@ Section "un.Waypoint Browser" UnApp
   Delete "$INSTDIR\waypoint.exe"
   Delete "$INSTDIR\waypoint-runtime.exe"
   Delete "$INSTDIR\waypoint-image.exe"
+  Delete "$INSTDIR\waypoint-media.exe"
   Delete "$INSTDIR\waypoint-web.exe"
   Delete "$INSTDIR\WebView2Loader.dll"
   Delete "$INSTDIR\COMPATIBILITY-NOTICES.txt"

@@ -1,8 +1,15 @@
-Waypoint Browser 0.7.0 with Rustium 0.6.0 for Windows 11 x64
+Waypoint Browser 0.8.0 with Rustium 0.7.0 for Windows 11 x64
 
 Use a site search box or try yt rust programming in the address bar.
 Live Google and Reddit searches may stop at a JavaScript check.
-YouTube listings are read-only. Video playback is unavailable.
+YouTube listings are read-only when no directly playable file is offered.
+
+Open a short MP4 or audio URL, then choose Play in the media bar.
+Try https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
+Use Space to pause or resume, M to mute, arrow keys to seek or adjust volume,
+F for fullscreen and Escape to close the player. Click the timeline to seek.
+Settings > Media controls playback and muting. Up to 48 MiB and ten minutes.
+Protected streams, adaptive delivery and scripted players are unsupported.
 
 Use Ctrl+L to enter an address or search. Ctrl+T opens a tab. Ctrl+Shift+T
 reopens the last tab. Alt+Left and Alt+Right move through its history.
@@ -22,7 +29,7 @@ payments, accounts and personal information. Some scripts and websites
 will not work. Security isolation is incomplete.
 
 Rustium renders every page. Some public pages use a simplified reading view.
-Keep the browser and its image and runtime workers together.
+Keep the browser and its image, media and runtime workers together.
 On launch, the Windows Direct3D compiler prepares the embedded GPUI
 shaders for this process. No separate Windows SDK is needed.
 
