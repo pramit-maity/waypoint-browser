@@ -1,4 +1,4 @@
-﻿Waypoint Browser 0.5.0  |  Third-party notices
+﻿Waypoint Browser 0.6.0  |  Third-party notices
 
 Includes the notices supplied with all twelve source packages and supporting build tools. Some dependencies are optional or test-only. Identical texts are grouped under their source paths.
 

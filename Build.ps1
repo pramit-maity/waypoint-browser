@@ -33,10 +33,13 @@ try {
     foreach ($file in @("waypoint.exe","waypoint-image.exe","waypoint-runtime.exe")) {
         Copy-Item -LiteralPath (Join-Path $release $file) -Destination $dist.FullName -Force
     }
-    foreach ($file in @("THIRD-PARTY.txt","Welcome.txt")) {
+    foreach ($file in @("THIRD-PARTY.txt","Welcome.txt","GPUI-NOTICES.txt","COMPATIBILITY-NOTICES.txt")) {
         Copy-Item -LiteralPath (Join-Path "$root\installer" $file) -Destination $dist.FullName -Force
     }
     Copy-Item -LiteralPath (Join-Path $root "LICENSE") -Destination (Join-Path $dist.FullName "Waypoint-LICENSE.txt") -Force
+    foreach ($file in @("RUSTIUM-LICENSE.txt","GPUI-LICENSE.txt")) {
+        Copy-Item -LiteralPath (Join-Path "$root\components\browser-shell\src" $file) -Destination $dist.FullName -Force
+    }
     if (!$AppOnly) {
         if (!$MakeNSIS) {
             $cmd = Get-Command makensis.exe -ErrorAction SilentlyContinue

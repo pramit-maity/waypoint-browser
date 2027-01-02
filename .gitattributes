@@ -3,3 +3,4 @@
 **/vendor/** linguist-vendored
 **/notices/** linguist-vendored
 **/licenses/** linguist-vendored
+*.cmd whitespace=cr-at-eol

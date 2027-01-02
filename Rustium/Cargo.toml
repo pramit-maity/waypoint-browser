@@ -1,0 +1,49 @@
+[package]
+name="rustium"
+version="0.6.0"
+edition="2024"
+rust-version="1.100"
+publish=false
+license-file="LICENSE"
+autobins=false
+description="Rustium engine host API for the Waypoint 0.7.0 source bundle"
+default-run="rustium-shot"
+
+[lib]
+path="lib.rs"
+
+[[bin]]
+name="rustium-shot"
+path="snapshot.rs"
+
+[[example]]
+name="embed"
+path="example.rs"
+
+[dependencies]
+serde_json="1"
+browser-shell={version="=0.7.0",path="../components/browser-shell"}
+url="2.5"
+waypoint-storage={path="../components/browser-storage",default-features=false}
+image={version="0.25",default-features=false,features=["png"]}
+
+[profile.dev]
+debug = 0
+incremental = false
+[profile.release]
+strip = true
+codegen-units = 128
+opt-level = 1
+[profile.release.package.stylo]
+opt-level = 1
+codegen-units = 128
+[profile.dev.package.vello_cpu]
+opt-level = 1
+
+[patch.crates-io]
+gpui_renderer_d3d11 = { path = "../components/browser-shell/vendor/gpui_renderer_d3d11" }
+stylo = { path = "../components/browser-layout/vendor/stylo" }
+blitz-dom = {path="../components/browser-layout/vendor/blitz-dom"}
+taffy = {path="../components/browser-layout/vendor/taffy"}
+stylo_taffy = {path="../components/browser-layout/vendor/stylo_taffy"}
+parley = { path = "../components/browser-layout/vendor/parley" }

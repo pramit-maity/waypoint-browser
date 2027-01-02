@@ -3,7 +3,7 @@
     "component": 1,
     "path": "components/browser-loader-hybrid",
     "repository": "https://github.com/pramit-maity/waypoint-loader",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   {
     "component": 2,
@@ -51,19 +51,19 @@
     "component": 9,
     "path": "components/browser-shell",
     "repository": "https://github.com/pramit-maity/waypoint-shell",
-    "version": "0.5.0"
+    "version": "0.7.0"
   },
   {
     "component": 10,
     "path": "components/browser-js",
     "repository": "https://github.com/pramit-maity/waypoint-js",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   {
     "component": 11,
     "path": "components/browser-runtime",
     "repository": "https://github.com/pramit-maity/waypoint-runtime",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   {
     "component": 12,

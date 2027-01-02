@@ -1,18 +1,30 @@
-Waypoint Browser 0.5.0 for Windows 11 x64
+Waypoint Browser 0.7.0 with Rustium 0.6.0 for Windows 11 x64
+
+Use a site search box or try yt rust programming in the address bar.
+Live Google and Reddit searches may stop at a JavaScript check.
+YouTube listings are read-only. Video playback is unavailable.
 
 Use Ctrl+L to enter an address or search. Ctrl+T opens a tab. Ctrl+Shift+T
 reopens the last tab. Alt+Left and Alt+Right move through its history.
 Ctrl+D toggles a bookmark, Ctrl+H shows history and Ctrl+J opens Downloads.
 Right-click a web link to prepare a download. Choose a new filename.
-Use Library > Settings to change JavaScript or history preferences.
+Use Ctrl+, to open Settings. Change search, colors, glass, zoom, scripts
+and history. Use the shield to toggle the ad filter. Reload open pages.
+Right-click a tab or press Ctrl+Shift+P to pin it across restarts.
+Use the menu > Pin to homepage to create a shortcut to the current site.
+Right-click a shortcut to edit it. Use Customize to set the clock,
+news feed and pictures. Enable Bing daily photograph for a real daily photo.
+Ctrl+S downloads the current page source. Ctrl+J shows saved files.
 Ctrl+Shift+N opens a separate private window. Downloaded files remain.
 
 This is an experimental browser. Try public test pages. Avoid passwords,
 payments, accounts and personal information. Some scripts and websites
 will not work. Security isolation is incomplete.
 
-The image and JavaScript workers are part of this installation. Keep the
-three .exe application files together. No Rust installation is required.
+Rustium renders every page. Some public pages use a simplified reading view.
+Keep the browser and its image and runtime workers together.
+On launch, the Windows Direct3D compiler prepares the embedded GPUI
+shaders for this process. No separate Windows SDK is needed.
 
 Uninstall from Settings > Apps > Installed apps > Waypoint Browser.
 Close Waypoint first. By default your bookmarks, history and preferences
@@ -20,4 +32,4 @@ remain in %LOCALAPPDATA%\Waypoint\Profile. Select the optional data
 removal checkbox in the uninstaller to erase them. Downloads are kept.
 
 The installer does not override the current default browser.
-See THIRD-PARTY.txt for third-party attribution.
+See THIRD-PARTY.txt, GPUI-NOTICES.txt and COMPATIBILITY-NOTICES.txt for third-party attribution.

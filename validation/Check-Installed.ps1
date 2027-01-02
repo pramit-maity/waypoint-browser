@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $base = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\WaypointBrowser'
 $dir = (Get-ItemProperty -LiteralPath $base).InstallLocation
 if (![Environment]::Is64BitProcess -or !$dir) { throw "Open 64-bit PowerShell in the account that installed Waypoint" }
-foreach ($name in @("waypoint.exe","waypoint-image.exe","waypoint-runtime.exe","Uninstall.exe","Welcome.txt","THIRD-PARTY.txt","Waypoint-LICENSE.txt")) {
+foreach ($name in @("waypoint.exe","waypoint-image.exe","waypoint-runtime.exe","Uninstall.exe","COMPATIBILITY-NOTICES.txt","Welcome.txt","THIRD-PARTY.txt","Waypoint-LICENSE.txt","GPUI-NOTICES.txt","GPUI-LICENSE.txt","RUSTIUM-LICENSE.txt")) {
     if (!(Test-Path -LiteralPath (Join-Path $dir $name) -PathType Leaf)) { throw "Missing $name" }
 }
 $handler = (Get-Item -LiteralPath 'HKCU:\Software\Classes\WaypointBrowser.URL\shell\open\command').GetValue('')
